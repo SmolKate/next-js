@@ -1,5 +1,5 @@
 import { EventCard } from "@/entities/event";
-import { JoinEventButton } from "@/features/join-event";
+import { CancelEventButton, JoinEventButton } from "@/features/join-event";
 import { trpc } from "@/shared/api";
 
 export default function Home() {
@@ -12,7 +12,9 @@ export default function Home() {
           <EventCard
             {...event}
             action={
-              !event.isJoined && (
+              event.isJoined ? (
+                <CancelEventButton eventId={event.id} onSuccess={refetch} />
+              ) : (
                 <JoinEventButton eventId={event.id} onSuccess={refetch} />
               )
             }

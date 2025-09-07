@@ -1,4 +1,5 @@
 import { trpc } from "@/shared/api";
+import { useSession } from "next-auth/react";
 
 type JoinEventButtonProps = {
   eventId: number;
@@ -10,6 +11,10 @@ export const JoinEventButton = ({
   onSuccess,
 }: JoinEventButtonProps) => {
   const { mutate } = trpc.event.join.useMutation({ onSuccess });
+  const session = useSession();
+  const isAuth = session.status !== "unauthenticated"
+
+  if (!isAuth) return null
 
   const handleClick = () => {
     mutate({ id: eventId });

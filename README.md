@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). This project was carried out for educational purposes. In this project users can create and edit events. Also they can join to different events and cancel them. Authorisation is made based on Next Auth library.
 
 ## Getting Started
 
@@ -36,3 +36,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Start DB
+
+DB for this project is made based on Prisma. In order to start the DB use the following commands:
+- npx prisma generate // to generate DB
+- npx prisma studio  // to start Prisma web agent
+
+## Auth credentials
+email: test@test.com
+password: 123
+
