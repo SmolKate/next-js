@@ -1,4 +1,4 @@
-import { CreateEventSchema, JoinEventSchema } from "@/shared/api";
+import { CreateEventSchema, EditEventSchema, JoinEventSchema } from "@/shared/api";
 import { prisma } from "../db";
 import { isAuth, procedure, router } from "../trpc";
 import { z } from "zod";
@@ -30,6 +30,7 @@ export const eventRouter = router({
           title: true,
           description: true,
           date: true,
+          authorId: true,
           participations: {
             select: {
               user: {
@@ -73,6 +74,18 @@ export const eventRouter = router({
           eventId: input.id,
           userId: user.id,
         },
+      });
+    }),
+  update: procedure
+    .input(EditEventSchema)
+    .use(isAuth)
+    .mutation(({ input, ctx: { user } }) => {
+      return prisma.event.updateMany({
+        where: {
+          id: input.id,
+          authorId: user.id,
+        },
+        data: input,
       });
     }),
 });

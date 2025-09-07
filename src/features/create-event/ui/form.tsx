@@ -1,19 +1,27 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateEventSchema } from "@/shared/api";
+export type FormValues = {
+  title: string;
+  date: string;
+  description?: string;
+}
 
-type CreateEventFormProps = {
-  onSubmit: (data: CreateEventSchema) => void;
+type EventFormProps = {
+  onSubmit: (data: FormValues) => void;
+  initialState?: FormValues;
+  isEditMode?: boolean;
 };
 
-export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
+export const EventForm = ({ onSubmit, initialState, isEditMode }: EventFormProps) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<CreateEventSchema>({
+  } = useForm<FormValues>({
     resolver: zodResolver(CreateEventSchema),
     mode: "onChange",
+    defaultValues: initialState,
   });
 
   return (
@@ -113,7 +121,7 @@ export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
           type="submit"
           className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
-          Создать
+          {isEditMode ? 'Обновить' : 'Создать'}
         </button>
       </div>
     </form>

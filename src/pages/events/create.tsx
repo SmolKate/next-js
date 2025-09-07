@@ -1,4 +1,4 @@
-import { CreateEventForm } from "@/features/create-event";
+import { EventForm, FormValues } from "@/features/create-event";
 import { CreateEventSchema, trpc } from "@/shared/api";
 import { useRouter } from "next/router";
 
@@ -11,9 +11,12 @@ export default function CreateEvent() {
     },
   });
 
-  const handleSubmit = (data: CreateEventSchema) => {
-    mutate(data);
+  const handleSubmit = (data: FormValues) => {
+    mutate({
+      ...data,
+      date: new Date(data.date)
+    });
   };
 
-  return <CreateEventForm onSubmit={handleSubmit} />;
+  return <EventForm onSubmit={handleSubmit} />;
 }

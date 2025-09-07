@@ -8,6 +8,7 @@ type EventCardProps = {
   description: string | null;
   date: Date;
   action: ReactNode;
+  authorId: number;
 };
 
 export const EventCard = ({
