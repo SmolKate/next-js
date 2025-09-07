@@ -1,6 +1,6 @@
 import { CreateEventSchema, EditEventSchema, JoinEventSchema } from "@/shared/api";
 import { prisma } from "../db";
-import { isAuth, procedure, router } from "../trpc";
+import { isAuthError, isAuth, procedure, router } from "../trpc";
 import { z } from "zod";
 
 export const eventRouter = router({
@@ -23,7 +23,7 @@ export const eventRouter = router({
       })
     )
     .use(isAuth)
-    .query(({ input }) => {
+    .query(({ input, ctx: { user } }) => {
       return prisma.event.findUnique({
         where: input,
         select: {
@@ -31,7 +31,7 @@ export const eventRouter = router({
           description: true,
           date: true,
           authorId: true,
-          participations: {
+          participations: user ? {
             select: {
               user: {
                 select: {
@@ -39,13 +39,13 @@ export const eventRouter = router({
                 },
               },
             },
-          },
+          } : false,
         },
       });
     }),
   create: procedure
     .input(CreateEventSchema)
-    .use(isAuth)
+    .use(isAuthError)
     .mutation(({ input, ctx: { user } }) => {
       return prisma.event.create({
         data: {
@@ -56,7 +56,7 @@ export const eventRouter = router({
     }),
   join: procedure
     .input(JoinEventSchema)
-    .use(isAuth)
+    .use(isAuthError)
     .mutation(({ input, ctx: { user } }) => {
       return prisma.participation.create({
         data: {
@@ -67,7 +67,7 @@ export const eventRouter = router({
     }),
   cancel: procedure
     .input(JoinEventSchema)
-    .use(isAuth)
+    .use(isAuthError)
     .mutation(({ input, ctx: { user } }) => {
       return prisma.participation.deleteMany({
         where: {
@@ -78,7 +78,7 @@ export const eventRouter = router({
     }),
   update: procedure
     .input(EditEventSchema)
-    .use(isAuth)
+    .use(isAuthError)
     .mutation(({ input, ctx: { user } }) => {
       return prisma.event.updateMany({
         where: {
